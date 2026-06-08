@@ -83,6 +83,25 @@ uv run app.py
 
 Once running, visit `http://127.0.0.1:5000` in your browser to start chatting with SPARKY-85!
 
+## 🎨 Customization
+
+You can easily transform SPARKY-85 into your own custom AI companion.
+
+### 1. Change the Personality
+Modify the `INSTRUCTIONS` constant in `character.py` to give your AI a new name, background, and speech patterns.
+
+### 2. Change the Mascot Images
+The project includes a specialized script to generate pixel-perfect, consistent animation frames using **Imagen 3 Inpainting**.
+
+1.  **Open `generate_mascot.py`.**
+2.  **Update the `base_prompt`** with a description of your new character (e.g., "A futuristic sleek android" or "A friendly floating orb").
+3.  **Update the `edit_prompt`** to describe how the mouth area should change when talking.
+4.  **Run the script:**
+    ```bash
+    uv run generate_mascot.py
+    ```
+    This will automatically overwrite `static/images/char-mouth-closed.png` and `static/images/char-mouth-open.png` with perfectly aligned images.
+
 ## 📂 Project Structure
 
 - `app.py`: The main Flask application and ADK runner integration.
