@@ -33,17 +33,40 @@ SPARKY-85 is your radical companion from the 80s! He's obsessed with "Input," sy
 
 ## 🔧 Setup & Installation
 
+### 1. GCP Project & Billing Configuration
+
+Before running the scripts, you must ensure your environment is ready:
+
+1.  **Create a Project ID file:** 
+    The scripts expect a file named `project_id.txt` in your home directory (`~/project_id.txt`) containing your target Google Cloud Project ID.
+    ```bash
+    echo "your-project-id" > ~/project_id.txt
+    ```
+
+2.  **Enable Required APIs:**
+    SPARKY-85 requires the following Google Cloud services to be enabled:
+    - **Vertex AI API:** `aiplatform.googleapis.com`
+    - **Cloud Billing API:** `cloudbilling.googleapis.com`
+
+    You can enable these via the Google Cloud Console or by running:
+    ```bash
+    gcloud services enable aiplatform.googleapis.com cloudbilling.googleapis.com
+    ```
+
+### 2. Run Setup Scripts
+
 1. **Initialize the GCP Project:**
-   The `init.sh` script will help you find an existing project or create a new one, then enable billing.
+   The `init.sh` script will verify your project and attempt to link it to an active billing account.
    ```bash
    bash init.sh
    ```
 
 2. **Configure the Environment:**
-   Source the `set_environment.sh` script to set up necessary environment variables and create a `.env` file.
+   Source the `set_environment.sh` script to set up necessary environment variables and create a local `.env` file.
    ```bash
    source set_environment.sh
    ```
+
 
 3. **Install Dependencies:**
    (Handled by `init.sh`, but can be run manually)
